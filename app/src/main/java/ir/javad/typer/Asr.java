@@ -13,6 +13,7 @@ import com.k2fsa.sherpa.onnx.OfflineStream;
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig;
 import com.k2fsa.sherpa.onnx.OfflineWhisperModelConfig;
 
+import java.io.BufferedReader;
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -536,38 +537,41 @@ class Asr {
         sherpaRecognizer = null;
       }
       loadedSherpaEngine = "";
-      OfflineModelConfig.Builder mb = OfflineModelConfig.builder()
-          .setTokens(files[files.length - 1].getAbsolutePath())
-          .setNumThreads(Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)))
-          .setDebug(false);
-      OfflineRecognizerConfig.Builder rb = OfflineRecognizerConfig.builder()
-          .setDecodingMethod("greedy_search");
+      // JitPack v1.13.5 exposes the Kotlin data-class API, not the separate
+      // Java builder API found in sherpa-onnx/java-api.
+      OfflineModelConfig mb = new OfflineModelConfig();
+      mb.setTokens(files[files.length - 1].getAbsolutePath());
+      mb.setNumThreads(Math.max(2, Math.min(4, Runtime.getRuntime().availableProcessors() / 2)));
+      mb.setDebug(false);
+      OfflineRecognizerConfig config = new OfflineRecognizerConfig();
+      config.setDecodingMethod("greedy_search");
 
       if (KOOCHIK.equals(id)) {
-        OfflineNemoEncDecCtcModelConfig nemo = OfflineNemoEncDecCtcModelConfig.builder()
-            .setModel(files[0].getAbsolutePath()).build();
+        OfflineNemoEncDecCtcModelConfig nemo = new OfflineNemoEncDecCtcModelConfig();
+        nemo.setModel(files[0].getAbsolutePath());
         mb.setNemo(nemo);
       } else if (RIZEH.equals(id)) {
-        OfflineTransducerModelConfig transducer = OfflineTransducerModelConfig.builder()
-            .setEncoder(files[0].getAbsolutePath())
-            .setDecoder(files[1].getAbsolutePath())
-            .setJoiner(files[2].getAbsolutePath()).build();
+        OfflineTransducerModelConfig transducer = new OfflineTransducerModelConfig();
+        transducer.setEncoder(files[0].getAbsolutePath());
+        transducer.setDecoder(files[1].getAbsolutePath());
+        transducer.setJoiner(files[2].getAbsolutePath());
         mb.setTransducer(transducer);
-        rb.setDecodingMethod("modified_beam_search").setMaxActivePaths(4);
+        config.setDecodingMethod("modified_beam_search");
+        config.setMaxActivePaths(4);
       } else if (WHISPER.equals(id)) {
-        OfflineWhisperModelConfig whisper = OfflineWhisperModelConfig.builder()
-            .setEncoder(files[0].getAbsolutePath())
-            .setDecoder(files[1].getAbsolutePath())
-            .setLanguage("fa")
-            .setTask("transcribe")
-            .setTailPaddings(1000).build();
+        OfflineWhisperModelConfig whisper = new OfflineWhisperModelConfig();
+        whisper.setEncoder(files[0].getAbsolutePath());
+        whisper.setDecoder(files[1].getAbsolutePath());
+        whisper.setLanguage("fa");
+        whisper.setTask("transcribe");
+        whisper.setTailPaddings(1000);
         mb.setWhisper(whisper);
       } else {
         throw new IllegalArgumentException("مدل نامعتبر است");
       }
 
-      OfflineRecognizerConfig config = rb.setOfflineModelConfig(mb.build()).build();
-      sherpaRecognizer = new OfflineRecognizer(config);
+      config.setModelConfig(mb);
+      sherpaRecognizer = new OfflineRecognizer(null, config);
       loadedSherpaEngine = id;
       return sherpaRecognizer;
     }

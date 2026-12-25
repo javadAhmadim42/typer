@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.provider.Settings;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -39,7 +40,7 @@ public class Main extends Activity {
 
   @Override protected void onPause() { super.onPause(); asr.stop(); }
   @Override protected void onResume() { super.onResume(); js("if(window.sync)sync()"); }
-  @Override protected void onTrimMemory(int level) {
+  @Override public void onTrimMemory(int level) {
     super.onTrimMemory(level);
     asr.releaseModels();
   }
