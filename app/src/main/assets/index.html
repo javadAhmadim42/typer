@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>تایپ صوتی فارسی</title>
+<style>
+:root{--bg:#f8f9fc;--card:#fff;--ink:#1b1c1f;--mute:#6b6f76;--acc:#0b57d0;--on:#fff;--tint:#e8f0fe;--danger:#b42318;--danger-bg:#fee4e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111316;--card:#1d2024;--ink:#e3e3e6;--mute:#9da1a8;--acc:#a8c7fa;--on:#062e6f;--tint:#253248;--danger:#ffb4ab;--danger-bg:#4c211f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111316;--card:#1d2024;--ink:#e3e3e6;--mute:#9da1a8;--acc:#a8c7fa;--on:#062e6f;--tint:#253248;--danger:#ffb4ab;--danger-bg:#4c211f;color-scheme:dark}
+*{box-sizing:inherit;margin:0;font:inherit}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;max-width:430px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px;position:relative}
+h1{font-size:28px;font-weight:700;padding-top:12px}h2{font-size:13px;color:var(--mute);font-weight:400}
+button{border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}button:disabled{cursor:default;opacity:.55}
+header{display:flex;align-items:center;justify-content:space-between}
+.tool{width:40px;height:40px;border-radius:14px;background:var(--tint);color:var(--acc);display:grid;place-items:center}.tool svg{width:19px;height:19px}
+.set{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--tint);border-radius:20px;padding:14px 16px}.set small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--mute);position:relative;flex:none}.sw:after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:4px;right:4px}.sw.on{background:var(--acc)}.sw.on:after{right:24px}
+#list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}.n{background:var(--card);border-radius:20px;padding:14px 16px;line-height:1.9}.n small{color:var(--mute);font-size:12px;display:block}
+#go{align-self:center;background:var(--acc);color:var(--on);border-radius:99px;padding:16px 36px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 4px 14px #0003}svg{width:22px;height:22px;fill:currentColor}
+#sheet{position:absolute;inset:auto 0 0;background:var(--card);border-radius:28px 28px 0 0;padding:20px;text-align:center;box-shadow:0 -6px 30px #0004;display:flex;flex-direction:column;gap:14px;align-items:center}
+.wave{display:flex;gap:4px;height:44px;align-items:center;direction:ltr}.wave i{width:4px;height:8px;border-radius:4px;background:var(--acc);animation:w .5s ease-in-out infinite alternate}.wave i:nth-child(3n){animation-delay:.15s}.wave i:nth-child(3n+1){animation-delay:.3s}@keyframes w{to{height:40px}}
+#stop{width:64px;height:64px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;animation:ring 1.4s ease-out infinite}@keyframes ring{from{box-shadow:0 0 0 0 rgba(66,133,244,.5)}to{box-shadow:0 0 0 18px rgba(66,133,244,0)}}
+.n p{white-space:pre-wrap;outline:0}#msg{font-size:13px;color:var(--mute);text-align:center;min-height:20px}.one{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;position:relative}
+textarea{flex:1;border:0;outline:0;resize:none;background:none;color:var(--ink);font-size:18px;line-height:2;padding:0}.bar{display:flex;gap:4px;justify-content:flex-end;margin:-8px -8px 0 0}.bar .tool{width:44px;height:40px;border-radius:8px;background:none;border:0;box-shadow:none}.bar .tool svg.ln{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bar #del{color:#d9485f}
+#rec{display:flex;flex-direction:column;align-items:center;gap:10px}
+#settings{position:fixed;inset:0;background:var(--bg);z-index:10;padding:18px;overflow:auto}.settings-panel{max-width:430px;margin:auto;display:flex;flex-direction:column;gap:14px}.settings-panel header{position:sticky;top:0;background:var(--bg);z-index:1}.settings-panel h2{font-size:20px;color:var(--ink);font-weight:700}.settings-note{font-size:13px;line-height:1.9;color:var(--mute)}
+.engine-card{background:var(--card);border:1px solid var(--tint);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}.engine-card.active{border-color:var(--acc)}.engine-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.engine-card b{display:block;font-size:15px}.engine-card small{display:block;color:var(--mute);font-size:12px;margin-top:5px;line-height:1.7}.engine-card .status{font-size:11px;color:var(--mute);white-space:nowrap}.engine-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.engine-card button{border-radius:10px;padding:9px 13px;background:var(--tint);color:var(--acc);font-size:13px}.engine-card .remove,.engine-card .cancel{color:var(--danger);background:var(--danger-bg)}
+.progress-wrap{display:flex;flex-direction:column;gap:6px}.progress{width:100%;height:8px;accent-color:var(--acc);border:0}.progress-text{font-size:11px;color:var(--mute);text-align:left;direction:ltr}#settingsMsg{font-size:13px;color:var(--mute);min-height:22px;line-height:1.8}
+#about{position:fixed;inset:0;background:#0008;display:flex;align-items:center;padding:20px;z-index:20}.about-section{width:100%;max-width:390px;margin:auto;background:linear-gradient(135deg,#1565C0,#0D47A1);color:#fff;border-radius:20px;padding:24px;text-align:center;animation:up .3s ease}@keyframes up{from{opacity:0;transform:translateY(20px)}}.about-section h3{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700;margin:0 0 8px}.icon-svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}.about-description{margin-top:8px;opacity:.9;font-size:14px}.about-version{font-size:12px;opacity:.7;margin-top:4px}.about-section a{color:#FFD700;text-decoration:none;font-weight:700;display:inline-block;margin-top:12px;padding:8px 20px;background:#fff3;border-radius:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>تایپ صوتی</h1><div style="display:flex;gap:8px">
+<button class="tool" id="settingsBtn" aria-label="تنظیمات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.8 7.8 0 0 0 0-2l2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L15 3H9l-.4 3.1a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7.8 7.8 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1L9 21h6l.4-3.1a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4-2.1-1.5ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/></svg></button>
+<button class="tool" id="info" aria-label="درباره ما"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 10h2v7h-2zm0-3h2v2h-2zM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z"/></svg></button>
+</div></header>
+<div class="set"><div>میکروفون شناور<small>کنار صفحه‌کلید نمایش داده شود</small></div><button class="sw" id="sw" role="switch" aria-checked="false" aria-label="میکروفون شناور"></button></div>
+<div class="set"><div>موتور فعال<small id="activeEngine">TinyASR فعلی</small></div><button class="tool" id="openSettings">تنظیمات</button></div>
+<div class="n one"><div class="bar">
+<button class="tool" id="copy" aria-label="کپی"><svg class="ln" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></svg></button>
+<button class="tool" id="del" aria-label="پاک کردن متن"><svg class="ln" viewBox="0 0 24 24"><path d="M4 7h16M10 4h4M6.5 7l.8 11a2 2 0 0 0 2 2h5.4a2 2 0 0 0 2-2l.8-11M10 11v5M14 11v5"/></svg></button>
+</div><textarea id="t" aria-label="یادداشت" placeholder="«شروع گفتار» را بزن؛ متن اینجا نوشته می‌شود"></textarea></div>
+<div id="msg" role="status"></div>
+<button id="go"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm7-4h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9Z"/></svg>شروع گفتار</button>
+<div id="rec" hidden><div class="wave" id="v"></div><button id="stop" aria-label="پایان"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm7-4h-2a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1a7 7 0 0 0 6-6.9Z"/></svg></button></div>
+
+<div id="settings" hidden><div class="settings-panel">
+<header><h2>مدل‌های گفتار</h2><button class="tool" id="closeSettings" aria-label="بستن">✕</button></header>
+<p class="settings-note">سه مدل جدید جداگانه و فقط با درخواست تو دانلود می‌شوند. برای نصب اولیه اینترنت لازم است؛ بعد از آن، صدا فقط روی گوشی و بدون اینترنت پردازش می‌شود.</p>
+<div class="engine-card" data-engine="tiny"><div class="engine-head"><div><b>TinyASR</b><small>موتور فعلی · داخل برنامه · متن موقت هنگام صحبت</small></div><span class="status">همیشه موجود</span></div><div class="engine-actions"><button class="choose" data-choose="tiny">انتخاب</button></div></div>
+<div class="engine-card" data-engine="koochik"><div class="engine-head"><div><b>Shenava Koochik</b><small>فارسی · دقت بالا و مناسب بیشتر گوشی‌ها · حدود ۱۳۲ مگابایت</small></div><span class="status" id="status-koochik">دانلود نشده</span></div><div class="engine-actions"><button class="download" data-download="koochik">دانلود مدل</button><button class="cancel" data-cancel="koochik" hidden>لغو دانلود</button><button class="choose" data-choose="koochik" hidden>انتخاب</button><button class="remove" data-delete="koochik" hidden>حذف</button></div><div class="progress-wrap" data-progress="koochik" hidden><progress class="progress" max="100" value="0"></progress><span class="progress-text">۰٪</span></div></div>
+<div class="engine-card" data-engine="rizeh"><div class="engine-head"><div><b>Shenava Rizeh 1.6</b><small>فارسی و انگلیسی · سبک و سریع · حدود ۷۰ مگابایت</small></div><span class="status" id="status-rizeh">دانلود نشده</span></div><div class="engine-actions"><button class="download" data-download="rizeh">دانلود مدل</button><button class="cancel" data-cancel="rizeh" hidden>لغو دانلود</button><button class="choose" data-choose="rizeh" hidden>انتخاب</button><button class="remove" data-delete="rizeh" hidden>حذف</button></div><div class="progress-wrap" data-progress="rizeh" hidden><progress class="progress" max="100" value="0"></progress><span class="progress-text">۰٪</span></div></div>
+<div class="engine-card" data-engine="whisper"><div class="engine-head"><div><b>Whisper Turbo Persian</b><small>فارسی و انگلیسی · دقت بالا · حدود ۱٫۰۴ گیگابایت<br>برای گوشی قوی؛ مصرف حافظه و زمان پردازش بیشتری دارد</small></div><span class="status" id="status-whisper">دانلود نشده</span></div><div class="engine-actions"><button class="download" data-download="whisper">دانلود مدل</button><button class="cancel" data-cancel="whisper" hidden>لغو دانلود</button><button class="choose" data-choose="whisper" hidden>انتخاب</button><button class="remove" data-delete="whisper" hidden>حذف</button></div><div class="progress-wrap" data-progress="whisper" hidden><progress class="progress" max="100" value="0"></progress><span class="progress-text">۰٪</span></div></div>
+<p class="settings-note">در مدل‌های جدید، متن پس از زدن دکمه پایان آماده می‌شود. دانلود ناقص حذف نمی‌شود و با تلاش دوباره از همان‌جا ادامه پیدا می‌کند.</p>
+<p id="settingsMsg" role="status"></p>
+</div></div>
+
+<div id="about" hidden><div class="about-section"><h3><svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>درباره ما</h3><p class="about-description">تایپ صوتی فارسی آفلاین</p><p class="about-version">نسخه ۲٫۱</p><a href="https://rubika.ir/Mrapk_vu4" target="_blank" rel="noopener noreferrer">ارتباط با ما</a></div></div>
+<script>
+const $=id=>document.getElementById(id),A=window.app,t=$('t');
+const engineNames={tiny:'TinyASR فعلی',koochik:'Shenava Koochik',rizeh:'Shenava Rizeh 1.6',whisper:'Whisper Turbo Persian'};
+const models=['koochik','rizeh','whisper'],progressValues={},failed=new Set();
+$('v').innerHTML='<i></i>'.repeat(18);
+try{t.value=localStorage.getItem('note')||''}catch(e){}
+function save(){try{localStorage.setItem('note',t.value)}catch(e){}}
+t.oninput=save;
+let base=null,timer;
+function note(m){$('msg').textContent=m;clearTimeout(note.timer);note.timer=setTimeout(()=>$('msg').textContent='',4500)}
+function put(x){t.value=base+(base&&x?' ':'')+x;t.scrollTop=t.scrollHeight}
+function state(n){if(n===1){base=t.value;t.readOnly=true;t.blur()}$('rec').hidden=n===0;$('go').hidden=n!==0;$('msg').textContent=n===2?'در حال تکمیل متن…':''}
+function partial(x){if(base!==null)put(x)}
+function result(x){state(0);t.readOnly=false;if(x[0]==='!')note('خطا: '+x.slice(1));else if(x){put(x);save()}else note('چیزی تشخیص داده نشد');base=null}
+function sync(){if(A){const o=A.floating();$('sw').classList.toggle('on',o);$('sw').setAttribute('aria-checked',o);refreshModels()}}
+function card(id){return document.querySelector('[data-engine="'+id+'"]')}
+function refreshModels(){
+ if(!A)return;
+ const selected=A.selectedEngine();$('activeEngine').textContent=engineNames[selected]||engineNames.tiny;
+ document.querySelectorAll('[data-engine]').forEach(c=>c.classList.toggle('active',c.dataset.engine===selected));
+ document.querySelectorAll('[data-choose]').forEach(b=>{const active=b.dataset.choose===selected;b.disabled=active;b.textContent=active?'موتور فعال':'انتخاب'});
+ models.forEach(id=>{
+  const ready=A.modelDownloaded(id),downloading=A.modelDownloading(id);
+  $('status-'+id).textContent=downloading?'در حال دانلود':ready?'آماده استفاده':'دانلود نشده';
+  const download=card(id).querySelector('[data-download]'),cancel=card(id).querySelector('[data-cancel]');
+  download.hidden=ready||downloading;cancel.hidden=!downloading;
+  download.disabled=false;download.textContent=failed.has(id)?'تلاش دوباره':'دانلود مدل';
+  cancel.disabled=false;
+  card(id).querySelector('[data-choose]').hidden=!ready;card(id).querySelector('[data-delete]').hidden=!ready;
+  const progress=card(id).querySelector('[data-progress]');progress.hidden=!downloading;
+  if(!downloading){progress.querySelector('progress').value=0;progress.querySelector('.progress-text').textContent='۰٪'}
+ });
+ document.querySelectorAll('[data-choose]').forEach(b=>{const active=b.dataset.choose===selected;b.disabled=active;b.textContent=active?'موتور فعال':'انتخاب'});
+}
+function modelDownloadProgress(id,percent){
+ progressValues[id]=percent;const p=card(id).querySelector('[data-progress]');p.hidden=false;
+ p.querySelector('progress').value=percent;p.querySelector('.progress-text').textContent=percent+'٪';
+ $('status-'+id).textContent='در حال دانلود';card(id).querySelector('[data-download]').hidden=true;card(id).querySelector('[data-cancel]').hidden=false;
+ $('settingsMsg').textContent='در حال دریافت و بررسی مدل… '+percent+'٪';
+}
+function modelDownloadFinished(id,ok,message){
+ delete progressValues[id];$('settingsMsg').textContent=message;
+ if(ok)failed.delete(id);else failed.add(id);
+ refreshModels();
+}
+function modelDeleted(id){failed.delete(id);delete progressValues[id];$('settingsMsg').textContent='مدل حذف شد و فضای آن آزاد شد';refreshModels()}
+function modelActionError(message){$('settingsMsg').textContent=message;refreshModels()}
+$('settingsBtn').onclick=$('openSettings').onclick=()=>{$('settings').hidden=false;refreshModels()};
+$('closeSettings').onclick=()=>{$('settings').hidden=true};
+$('settings').onclick=e=>{if(e.target.id==='settings')$('settings').hidden=true};
+document.querySelectorAll('[data-download]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.download;if(!A){$('settingsMsg').textContent='این قابلیت در نسخه نصب‌شده فعال نیست';return}
+ b.disabled=true;b.textContent='در حال دانلود…';$('settingsMsg').textContent='در حال دریافت مدل؛ برنامه را نبند';A.downloadModel(id);
+});
+document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>{const id=b.dataset.cancel;if(!A)return;b.disabled=true;$('settingsMsg').textContent='در حال لغو دانلود…';A.cancelModel(id)});
+document.querySelectorAll('[data-choose]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.choose;if(!A)return;
+ if(id!=='tiny'&&!A.modelDownloaded(id)){$('settingsMsg').textContent='ابتدا مدل را دانلود کن';return}
+ if(!A.setEngine(id)){$('settingsMsg').textContent='تغییر مدل ممکن نشد؛ ابتدا ضبط را متوقف کن';refreshModels();return}
+ refreshModels();$('settingsMsg').textContent='موتور انتخاب شد';
+});
+document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{
+ if(!A)return;const id=b.dataset.delete;
+ if(!confirm('مدل «'+engineNames[id]+'» حذف شود؟'))return;
+ A.deleteModel(id);
+});
+$('go').onclick=()=>{
+ if(A)return A.mic();
+ state(1);const words='سلام، این یک متن نمایشی است که هم‌زمان با صحبت کردن نوشته می‌شود.'.split(' ');let i=0;
+ timer=setInterval(()=>{if(i<words.length)partial(words.slice(0,++i).join(' '))},350);
+};
+$('stop').onclick=()=>{if(A)return A.mic();clearInterval(timer);result(t.value.slice(base.length).trim())};
+$('copy').onclick=()=>{
+ if(A)A.copy(t.value);else{const h=e=>{e.clipboardData.setData('text/plain',t.value);e.preventDefault()};document.addEventListener('copy',h);try{document.execCommand('copy')}catch(x){}document.removeEventListener('copy',h)}note('کل متن کپی شد');
+};
+$('del').onclick=()=>{if(base!==null)return;t.value='';save()};
+$('info').onclick=()=>$('about').hidden=false;
+$('about').onclick=e=>{if(e.target.id==='about')$('about').hidden=true};
+$('sw').onclick=()=>{if(A)A.setup();else{const o=$('sw').classList.toggle('on');$('sw').setAttribute('aria-checked',o)}};
+sync();
+</script>
+</body>
+</html>

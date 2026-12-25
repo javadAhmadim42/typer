@@ -1,0 +1,8 @@
+.gradle/
+.idea/
+local.properties
+app/build/
+app/src/main/jniLibs/
+app/src/main/assets/en-fa.tzf
+app/src/main/assets/silero_vad.onnx
+*.iml
